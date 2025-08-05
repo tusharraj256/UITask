@@ -1,0 +1,110 @@
+﻿@model IEnumerable<UI.BDO.Models.UserCreate>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table" id="userTable">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Name)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Email)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.MobileNumber)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Gender)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Address)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.FileUpload)
+            </th>
+            
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Name)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Email)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.MobileNumber)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Gender)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Address)
+            </td>
+                <td>
+                    <img src="~/uploads/@item.FileUpload" alt="Image" style="height: 50px; width: 50px;" />
+                </td>
+            <td>
+                    @Html.ActionLink("update", "update", new { item.UserId }) |
+
+                    @Html.ActionLink("Delete", "Delete", new { item.UserId }, new { @id = "deleteuser" })
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+
+@section Scripts {
+<script>
+    $(document).ready(function () {
+        $('#userTable').DataTable({
+            "pageLength": 10,             
+            "ordering": true,     
+            "searching": true     
+        });
+
+             $(document).ready(function () {
+            const urlParams = new URLSearchParams(window.location.search);
+            const isDeleted = urlParams.get('deleted');
+
+            if (isDeleted === 'true') {
+                Swal.fire({
+                    title: 'Deleted!',
+                    text: 'User has been deleted.',
+                    icon: 'success',
+                    confirmButtonText: 'OK'
+                });
+            }
+
+           
+            $(document).on('click', '.deleteuser', function () {
+                var userId = $(this).data('userid');
+
+                Swal.fire({
+                    title: 'Are you sure?',
+                    text: "You won't be able to revert this!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#3085d6',
+                    confirmButtonText: 'Yes, delete it!'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        window.location.href = '/User/Delete?userId=' + userId;
+                    }
+                });
+            });
+        });
+    });
+</script>}
